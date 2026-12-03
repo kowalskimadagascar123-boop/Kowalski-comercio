@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3d2e">
+<title>Kowalski Prospect</title>
+<style>
+  :root { --g9:#0b3d2e; --g3:#6fe3a1; --k:#000; --w:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--k); color:var(--w); line-height:1.55; }
+  header { background:var(--g9); padding:40px 20px; text-align:center; }
+  header h1 { margin:0 0 8px; font-size:30px; color:var(--g3); }
+  header p { margin:0 auto; max-width:520px; color:#d6ebe0; }
+  main { max-width:720px; margin:0 auto; padding:24px 20px 48px; }
+  h2 { color:var(--g3); font-size:20px; margin:32px 0 10px; }
+  ul { padding-left:20px; }
+  li { margin-bottom:6px; }
+  pre { background:#111; border:1px solid #1f3d31; border-radius:10px; padding:14px; overflow-x:auto; font-size:14px; }
+  .note { background:var(--g9); border-left:4px solid var(--g3); border-radius:8px; padding:12px 14px; }
+  a { color:var(--g3); }
+  footer { text-align:center; color:#8aa399; padding:20px; font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kowalski Prospect</h1>
+  <p>Aplicativo web para encontrar empresas que precisam de um site e organizar o contato com elas.</p>
+</header>
+<main>
+  <div class="note">
+    Este aplicativo precisa de um servidor Node.js, de um banco SQLite e de uma chave da Google Places API
+    guardada em segredo. Por isso ele não roda aqui nesta página: ele funciona no computador ou celular de quem o instala.
+  </div>
+
+  <h2>O que ele faz</h2>
+  <ul>
+    <li>Pesquisa empresas reais na Google Places API, por categoria e região.</li>
+    <li>Filtra por nota máxima (padrão 3,5) e coloca as empresas sem site identificado primeiro.</li>
+    <li>Permite selecionar, salvar como cliente e excluir empresas.</li>
+    <li>Prepara mensagens para o WhatsApp, que você revisa e envia manualmente.</li>
+    <li>Acompanha negociações: interessados, orçamentos e vendas fechadas.</li>
+  </ul>
+
+  <h2>Como instalar</h2>
+  <p>Requisitos: Node.js 22.13 ou superior e uma chave da Google Places API (New).</p>
+  <pre>npm run install:all
+cp .env.example server/.env
+npm run dev</pre>
+  <p>Depois abra <b>http://localhost:5173</b> no navegador.</p>
+
+  <h2>Observações</h2>
+  <ul>
+    <li>"Sem site identificado" não prova que a empresa não tem site.</li>
+    <li>Nenhuma mensagem é enviada automaticamente.</li>
+    <li>A chave da API fica só no backend, no arquivo <b>server/.env</b>.</li>
+  </ul>
+</main>
+<footer>Kowalski Prospect</footer>
+</body>
+</html>
