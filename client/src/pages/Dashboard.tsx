@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Building2, Globe2, CheckSquare, Send, Star, Handshake, BadgeCheck, RefreshCw } from "lucide-react";
 import { api, type Stats } from "../api";
 
-export default function Dashboard({ goTo }: { goTo: (id: "empresas" | "pesquisa") => void }) {
+export default function Dashboard({ goTo }: { goTo: (id: "empresas" | "pesquisa" | "negociacoes") => void }) {
   const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -45,6 +45,11 @@ export default function Dashboard({ goTo }: { goTo: (id: "empresas" | "pesquisa"
           {stats.totalFound ? "Ver empresas" : "Pesquisar empresas"}
         </button>
       </div>
+      {stats.attention > 0 && (
+        <button className="alert" onClick={() => goTo("negociacoes")}>
+          {stats.attention} cliente(s) aguardando você nas negociações
+        </button>
+      )}
       <div className="grid">
         {small.map(({ label, value, icon: Icon }) => (
           <div className="card" key={label}>
